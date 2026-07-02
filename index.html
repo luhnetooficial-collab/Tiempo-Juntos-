@@ -1,138 +1,96 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="utf-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Tiempo Juntos</title>
-  <meta name="description" content="Calendario compartido de Jose y Celia">
-  <meta name="theme-color" content="#d83f87">
+
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+  <link rel="manifest" href="manifest.json">
+
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Tiempo Juntos">
-  <link rel="manifest" href="/manifest.json">
-  <link rel="apple-touch-icon" href="/icon-180.png">
-  <link rel="icon" type="image/png" href="/favicon.png">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#d83f87">
+
   <style>
-    :root {
-      --pink: #d83f87;
-      --soft: #fff7fb;
-      --text: #221827;
-      --muted: #7b6b7f;
-    }
-    * { box-sizing: border-box; }
     html, body {
-      width: 100%;
-      height: 100%;
       margin: 0;
-      padding: 0;
-      overflow: hidden;
-      background: var(--soft);
+      min-height: 100%;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    }
-    body {
-      padding-top: env(safe-area-inset-top);
-      padding-right: env(safe-area-inset-right);
-      padding-bottom: env(safe-area-inset-bottom);
-      padding-left: env(safe-area-inset-left);
-    }
-    .loader {
-      position: fixed;
-      inset: 0;
-      display: grid;
-      place-items: center;
-      background: linear-gradient(180deg, #fff7fb 0%, #fff 100%);
-      z-index: 2;
-      transition: opacity .25s ease, visibility .25s ease;
-    }
-    .loader.hidden { opacity: 0; visibility: hidden; }
-    .card {
-      width: min(86vw, 360px);
-      padding: 28px 22px;
-      border-radius: 28px;
-      background: rgba(255,255,255,.86);
-      box-shadow: 0 14px 40px rgba(216,63,135,.16);
+      background: linear-gradient(160deg, #fff3fa, #f8edff);
+      color: #241827;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       text-align: center;
-      border: 1px solid rgba(216,63,135,.12);
     }
+
+    .card {
+      width: min(88vw, 380px);
+      background: rgba(255,255,255,.88);
+      border: 1px solid rgba(216,63,135,.14);
+      border-radius: 28px;
+      padding: 28px 22px;
+      box-shadow: 0 20px 60px rgba(216,63,135,.16);
+    }
+
     .icon {
-      width: 86px;
-      height: 86px;
+      width: 92px;
+      height: 92px;
       border-radius: 24px;
       object-fit: cover;
+      box-shadow: 0 12px 30px rgba(0,0,0,.16);
+    }
+
+    h1 {
+      margin: 18px 0 6px;
+      font-size: 28px;
+    }
+
+    p {
+      margin: 0 0 22px;
+      color: #7a6372;
+      font-size: 15px;
+      line-height: 1.45;
+    }
+
+    a, button {
       display: block;
-      margin: 0 auto 16px;
-      box-shadow: 0 10px 26px rgba(0,0,0,.15);
-    }
-    h1 { margin: 0; font-size: 26px; color: var(--text); letter-spacing: -0.03em; }
-    p { margin: 8px 0 0; color: var(--muted); font-weight: 600; }
-    .spinner {
-      width: 30px;
-      height: 30px;
-      margin: 18px auto 0;
-      border-radius: 999px;
-      border: 3px solid rgba(216,63,135,.18);
-      border-top-color: var(--pink);
-      animation: spin .8s linear infinite;
-    }
-    @keyframes spin { to { transform: rotate(360deg); } }
-    iframe {
-      position: fixed;
-      inset: 0;
       width: 100%;
-      height: 100%;
+      box-sizing: border-box;
       border: 0;
-      background: #fff7fb;
+      border-radius: 999px;
+      padding: 15px 18px;
+      background: #d83f87;
+      color: white;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 16px;
+      cursor: pointer;
     }
-    .fallback {
-      position: fixed;
-      left: 14px;
-      right: 14px;
-      bottom: calc(14px + env(safe-area-inset-bottom));
-      z-index: 3;
-      display: none;
-      padding: 12px 14px;
-      border-radius: 18px;
-      background: rgba(255,255,255,.94);
-      box-shadow: 0 8px 24px rgba(0,0,0,.12);
-      text-align: center;
-      font-size: 14px;
-      color: var(--muted);
+
+    .small {
+      margin-top: 14px;
+      font-size: 12px;
+      color: #9a7e91;
     }
-    .fallback a { color: var(--pink); font-weight: 800; text-decoration: none; }
   </style>
 </head>
 <body>
-  <div class="loader" id="loader">
-    <div class="card">
-      <img class="icon" src="/icon-180.png" alt="Jose y Celia">
-      <h1>Tiempo Juntos</h1>
-      <p>Jose + Celia</p>
-      <div class="spinner" aria-hidden="true"></div>
-    </div>
-  </div>
+  <main class="card">
+    <img class="icon" src="icon-180.png" alt="Jose y Celia">
+    <h1>Tiempo Juntos</h1>
+    <p>Jose + Celia<br>Organizad vuestros horarios y huecos libres.</p>
 
-  <iframe id="app" title="Tiempo Juntos" src="https://script.google.com/macros/s/AKfycbzrio_0Ir_Fd_Z5mOs4FDpvhXk5AlgnX81SXPIOWniFD3XKfM86nQCqSD702eLy4aX2/exec" allow="clipboard-read; clipboard-write"></iframe>
+    <a id="openApp" href="https://script.google.com/macros/s/AKfycbzrio_0Ir_Fd_Z5mOs4FDpvhXk5AlgnX81SXPIOWniFD3XKfM86nQCqSD702eLy4aX2/exec">
+      Abrir calendario
+    </a>
 
-  <div class="fallback" id="fallback">
-    Si la app no carga, <a href="https://script.google.com/macros/s/AKfycbzrio_0Ir_Fd_Z5mOs4FDpvhXk5AlgnX81SXPIOWniFD3XKfM86nQCqSD702eLy4aX2/exec" target="_blank" rel="noopener">abrir calendario</a>.
-  </div>
-
-  <script>
-    const loader = document.getElementById('loader');
-    const frame = document.getElementById('app');
-    const fallback = document.getElementById('fallback');
-
-    frame.addEventListener('load', () => {
-      setTimeout(() => loader.classList.add('hidden'), 450);
-    });
-
-    setTimeout(() => { fallback.style.display = 'block'; }, 8000);
-
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('/sw.js').catch(() => {});
-      });
-    }
-  </script>
+    <div class="small">Guarda esta pantalla en inicio para conservar el icono.</div>
+  </main>
 </body>
 </html>
